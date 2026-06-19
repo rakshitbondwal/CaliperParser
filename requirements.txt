@@ -1,0 +1,4 @@
+pdfplumber
+groq
+pandas
+python-dotenv
