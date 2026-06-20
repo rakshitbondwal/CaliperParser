@@ -57,12 +57,7 @@ The pipeline is split into four distinct steps designed for high precision, data
 ### 3. Double-Pass Verification (Anti-Hallucination)
 * **Pass 1 (Programmatic Containment):** Before calling the LLM, the pipeline checks if the generated `source_passage` is an exact, whitespace-normalized substring of the original chunk. If it is not, the pair is immediately rejected. This is **100% free** and catches the majority of hallucinations before making API calls.
 * **Pass 2 (LLM Entailment):** If it passes containment, a second API call acts as a strict fact-checker to verify if the generated `answer` is logically entailed and supported by the `source_passage`.
-
-### 4. Early-Stopping and Safety
-* **On-the-Fly Processing:** The pipeline processes chunks sequentially, generating and verifying on the fly. It stops immediately once the target number of verified pairs is met (default: 120), saving token budget and API costs.
-* **Windows Unicode Safe:** Catch blocks reconfigure stdout to handle special characters (e.g. checkboxes `☒` / `☐` common in SEC filings) without crashing Windows terminal environments.
-* **Rate Limit Resilient:** Every API call is wrapped in an exponential backoff retry loop to handle Groq rate limits (HTTP 429) gracefully.
-
+* 
 ---
 
 ## Directory Structure
